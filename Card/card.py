@@ -1,117 +1,109 @@
 import turtle
 
+# TODO:
+#   1. Přidejte na stromek další ozdoby pomocí funkce ball()
+#   2. Změňte barvu pozadí a text přání
+
+BG_COLOR = "#262873"
+
+
+def ball(pen, x, y, size=10, color="red"):
+    """Nakreslí vyplněný kruh o poloměru size."""
+    pen.penup()
+    pen.setpos(x, y)
+    pen.color(color)
+    pen.begin_fill()
+    pen.pendown()
+    pen.circle(size)
+    pen.end_fill()
+
 
 def main():
-    window = turtle.Screen()
-    my_turtle = turtle.Turtle()
-    screen = my_turtle.getscreen()
+    myTurtle = turtle.Turtle()
+    screen = turtle.Screen()
     screen.title("Merry Christmas")
-    screen.bgcolor("#262873")
+    screen.bgcolor(BG_COLOR)
 
     # drawing the tree
-    my_turtle.color("green")
-    my_turtle.pensize(5)
-    my_turtle.begin_fill()
+    myTurtle.color("green")
+    myTurtle.pensize(5)
+    myTurtle.begin_fill()
 
     # this is the  right half of the tree
-    my_turtle.forward(100)
-    my_turtle.left(150)
-    my_turtle.forward(90)
-    my_turtle.right(150)
-    my_turtle.forward(60)
-    my_turtle.left(150)
-    my_turtle.forward(60)
-    my_turtle.right(150)
-    my_turtle.forward(40)
-    my_turtle.left(150)
-    my_turtle.forward(100)
+    myTurtle.forward(100)
+    myTurtle.left(150)
+    myTurtle.forward(90)
+    myTurtle.right(150)
+    myTurtle.forward(60)
+    myTurtle.left(150)
+    myTurtle.forward(60)
+    myTurtle.right(150)
+    myTurtle.forward(40)
+    myTurtle.left(150)
+    myTurtle.forward(100)
 
     # this is the left half of the tree
-    my_turtle.left(60)
-    my_turtle.forward(100)
-    my_turtle.left(150)
-    my_turtle.forward(40)
-    my_turtle.right(150)
-    my_turtle.forward(60)
-    my_turtle.left(150)
-    my_turtle.forward(60)
-    my_turtle.right(150)
-    my_turtle.forward(90)
-    my_turtle.left(150)
-    my_turtle.forward(133)
-    my_turtle.end_fill()
+    myTurtle.left(60)
+    myTurtle.forward(100)
+    myTurtle.left(150)
+    myTurtle.forward(40)
+    myTurtle.right(150)
+    myTurtle.forward(60)
+    myTurtle.left(150)
+    myTurtle.forward(60)
+    myTurtle.right(150)
+    myTurtle.forward(90)
+    myTurtle.left(150)
+    myTurtle.forward(133)
+    myTurtle.end_fill()
 
     # create the trunk of the tree
-    my_turtle.color("red")
-    my_turtle.pensize(1)
-    my_turtle.begin_fill()
-    my_turtle.right(90)
-    my_turtle.forward(70)
-    my_turtle.right(90)
-    my_turtle.forward(33)
-    my_turtle.right(90)
-    my_turtle.forward(70)
-    my_turtle.end_fill()
+    myTurtle.color("red")
+    myTurtle.pensize(1)
+    myTurtle.begin_fill()
+    myTurtle.right(90)
+    myTurtle.forward(70)
+    myTurtle.right(90)
+    myTurtle.forward(33)
+    myTurtle.right(90)
+    myTurtle.forward(70)
+    myTurtle.end_fill()
 
     # create star at the top of tree
-    my_turtle.speed(1)
-    my_turtle.penup()
-    my_turtle.color('yellow')
-    my_turtle.goto(-28, 110)
-    my_turtle.begin_fill()
-    my_turtle.pendown()
-    for i in range(5):
-        my_turtle.forward(40)
-        my_turtle.right(144)
-    my_turtle.end_fill()
-
+    myTurtle.speed(1)
+    myTurtle.penup()
+    myTurtle.color("yellow")
+    myTurtle.goto(-28, 110)
+    myTurtle.begin_fill()
+    myTurtle.pendown()
+    for _ in range(5):
+        myTurtle.forward(40)
+        myTurtle.right(144)
+    myTurtle.end_fill()
 
     # create different color balls
-    def ball(trt, x, y, size=10, colour="red"):
-        trt.penup()
-        trt.setpos(x, y)
-        trt.color(colour)
-        trt.begin_fill()
-        trt.pendown()
-        trt.circle(size)
-        trt.end_fill()
-
-    ball(my_turtle, 95, -5)
-    ball(my_turtle, -110, -5)
-    ball(my_turtle, 80, 40, size=7, colour="yellow")
-    ball(my_turtle, -98, 40, size=7, colour="yellow")
-    ball(my_turtle, 70, 70, size=5)
-    ball(my_turtle, -93, 70, size=5)
-
-
-    def create_circle(turtle, x, y, radius, color):
-        my_turtle.penup()
-        my_turtle.color(color)
-        my_turtle.fillcolor(color)
-        my_turtle.goto(x, y)
-        my_turtle.pendown()
-        my_turtle.begin_fill()
-        my_turtle.circle(radius)
-        my_turtle.end_fill()
+    ball(myTurtle, 95, -5)
+    ball(myTurtle, -110, -5)
+    ball(myTurtle, 80, 40, size=7, color="yellow")
+    ball(myTurtle, -98, 40, size=7, color="yellow")
+    ball(myTurtle, 70, 70, size=5)
+    ball(myTurtle, -93, 70, size=5)
 
     # create moon in sky
-    create_circle(my_turtle, 230, 180, 60, "white")
-
-    # overlap with full circle of BG color
-    create_circle(my_turtle, 210, 180, 60, "#262873")
-
+    ball(myTurtle, 230, 180, 60, "white")
+    # overlap with full circle of BG color to make a crescent shape
+    ball(myTurtle, 210, 180, 60, BG_COLOR)
 
     # print greeting message
-    my_turtle.speed(1)
-    my_turtle.penup()
+    myTurtle.penup()
     msg = "Merry Christmas"
-    my_turtle.goto(0, -200)  # y is in minus because tree trunk was below x axis
-    my_turtle.color("white")
-    my_turtle.pendown()
-    my_turtle.write(msg, move=False, align="center", font=("Arial", 20, "bold"))
+    myTurtle.goto(0, -200)  # y is in minus because tree trunk was below x axis
+    myTurtle.color("white")
+    myTurtle.pendown()
+    myTurtle.write(msg, move=False, align="center", font=("Arial", 20, "bold"))
 
-    my_turtle.hideturtle()
-    window.mainloop()
+    myTurtle.hideturtle()
+    screen.mainloop()
 
 
 if __name__ == "__main__":

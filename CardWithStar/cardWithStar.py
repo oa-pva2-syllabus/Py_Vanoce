@@ -1,39 +1,55 @@
-from turtle import *
+from turtle import Turtle
 from random import randint
 
+# TODO:
+#   1. Změňte počet a velikost hvězd na obloze
+#   2. Přidejte pod stromek dárky pomocí funkce createRectangle()
 
-def create_rectangle(turtle, color, x, y, width, height):
-    turtle.penup()
-    turtle.color(color)
-    turtle.fillcolor(color)
-    turtle.goto(x, y)
-    turtle.pendown()
-    turtle.begin_fill()
 
-    turtle.forward(width)
-    turtle.left(90)
-    turtle.forward(height)
-    turtle.left(90)
-    turtle.forward(width)
-    turtle.left(90)
-    turtle.forward(height)
-    turtle.left(90)
+def createRectangle(pen, color, x, y, width, height):
+    pen.penup()
+    pen.color(color)
+    pen.fillcolor(color)
+    pen.goto(x, y)
+    pen.pendown()
+    pen.begin_fill()
+
+    pen.forward(width)
+    pen.left(90)
+    pen.forward(height)
+    pen.left(90)
+    pen.forward(width)
+    pen.left(90)
+    pen.forward(height)
+    pen.left(90)
 
     # fill the above shape
-    turtle.end_fill()
+    pen.end_fill()
     # Reset the orientation of the turtle
-    turtle.setheading(0)
+    pen.setheading(0)
 
 
-def create_circle(turtle, x, y, radius, color):
-    oogway.penup()
-    oogway.color(color)
-    oogway.fillcolor(color)
-    oogway.goto(x, y)
-    oogway.pendown()
-    oogway.begin_fill()
-    oogway.circle(radius)
-    oogway.end_fill()
+def createCircle(pen, x, y, radius, color):
+    pen.penup()
+    pen.color(color)
+    pen.fillcolor(color)
+    pen.goto(x, y)
+    pen.pendown()
+    pen.begin_fill()
+    pen.circle(radius)
+    pen.end_fill()
+
+
+def createStar(pen, x, y, size, color):
+    pen.penup()
+    pen.color(color)
+    pen.goto(x, y)
+    pen.begin_fill()
+    pen.pendown()
+    for _ in range(5):
+        pen.forward(size)
+        pen.right(144)
+    pen.end_fill()
 
 
 BG_COLOR = "#0080ff"
@@ -53,7 +69,7 @@ screen.setup(width=1.0, height=1.0)
 
 y = -100
 # create tree trunk
-create_rectangle(oogway, "red", -15, y-60, 30, 60)
+createRectangle(oogway, "red", -15, y - 60, 30, 60)
 
 # create tree
 width = 240
@@ -61,47 +77,30 @@ oogway.speed(10)
 while width > 10:
     width = width - 10
     height = 10
-    x = 0 - width/2
-    create_rectangle(oogway, "green", x, y, width, height)
+    x = 0 - width / 2
+    createRectangle(oogway, "green", x, y, width, height)
     y = y + height
 
 # create a star a top of tree
 oogway.speed(1)
-oogway.penup()
-oogway.color('yellow')
-oogway.goto(-20, y+10)
-oogway.begin_fill()
-oogway.pendown()
-for i in range(5):
-    oogway.forward(40)
-    oogway.right(144)
-oogway.end_fill()
+createStar(oogway, -20, y + 10, 40, "yellow")
 
-tree_height = y + 40
+treeHeight = y + 40
 
 # create moon in sky
 # create a full circle
-create_circle(oogway, 230, 180, 60, "white")
+createCircle(oogway, 230, 180, 60, "white")
 # overlap with full circle of BG color to make a crescent shape
-create_circle(oogway, 220, 180, 60, BG_COLOR)
+createCircle(oogway, 220, 180, 60, BG_COLOR)
 
 # now add few stars in sky
 oogway.speed(10)
-number_of_stars = randint(20,30)
-# print(number_of_stars)
-for _ in range(0,number_of_stars):
-    x_star = randint(-(screen.window_width()//2),screen.window_width()//2)
-    y_star = randint(tree_height, screen.window_height()//2)
-    size = randint(5,20)
-    oogway.penup()
-    oogway.color('white')
-    oogway.goto(x_star, y_star)
-    oogway.begin_fill()
-    oogway.pendown()
-    for i in range(5):
-        oogway.forward(size)
-        oogway.right(144)
-    oogway.end_fill()
+starCount = randint(20, 30)
+for _ in range(starCount):
+    xStar = randint(-(screen.window_width() // 2), screen.window_width() // 2)
+    yStar = randint(treeHeight, screen.window_height() // 2)
+    size = randint(5, 20)
+    createStar(oogway, xStar, yStar, size, "white")
 
 # print greeting message
 oogway.speed(1)
