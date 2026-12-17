@@ -1,13 +1,13 @@
-# Obsah 
+# Vánoční hrátky
 
-## Vánoční hrátky
+Odlehčené cvičení: spusťte připravené vánoční programy a vyzkoušejte, co se stane, když je upravíte. Konkrétní úkoly najdete v komentáři `TODO` na začátku každého programu.
 
-1. SignSimpleTree
-2. SignAdvancedTree
-3. IconChristmasTree
-4. Fractal
-5. Card
-6. CardWithStar
+1. **SignSimpleTree**: stromeček z textových znaků. Zvětšete ho, změňte znaky a přejmenujte nečitelné proměnné.
+2. **SignAdvancedTree**: blikající barevný stromeček v terminálu. Přidejte další barvy světýlek.
+3. **IconChristmasTree**: stromeček s ozdobami, který se dá ovládat parametry z příkazové řádky. Vyzkoušejte parametry a přidejte barvy ozdob.
+4. **Fractal**: stromeček kreslený rekurzí. Měňte jednotlivé parametry a sledujte, jak se strom mění.
+5. **Card**: přání s ozdobeným stromkem a měsícem. Přidejte ozdoby a změňte text přání.
+6. **CardWithStar**: přání s hvězdnou oblohou. Změňte hvězdy a přidejte pod stromek dárky.
 
 ## Dokumentace
 
@@ -48,8 +48,8 @@ Programy s nekonečnou smyčkou ukončíte klávesami `Ctrl+C`.
 IconChristmasTree přijímá parametry z příkazové řádky. Spusťte ho z terminálu ve složce repozitáře (ve Visual Studiu přes **Zobrazit → Terminál**):
 
 ```
-py IconChristmasTree/ChristmassTreeTerminal.py -t
-py IconChristmasTree/ChristmassTreeTerminal.py -s 21
+py IconChristmasTree/ChristmasTreeTerminal.py -t
+py IconChristmasTree/ChristmasTreeTerminal.py -s 21
 ```
 
 Parametr `-t` přizpůsobí stromeček velikosti terminálu, `-s` nastaví výšku. Přehled všech parametrů vypíše `-h`.
